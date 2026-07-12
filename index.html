@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduVision AI – Classroom Companion</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <!-- Desktop Container to display the Phone Mockup -->
+  <div class="desktop-container">
+    
+    <!-- Phone Mockup Shell -->
+    <div class="phone-mockup" role="document" aria-label="EduVision AI Phone Preview">
+      
+      <!-- Notch / Dynamic Island -->
+      <div class="dynamic-island">
+        <div class="island-camera"></div>
+        <div class="island-speaker"></div>
+      </div>
+      
+      <!-- Top Status Bar -->
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time" id="status-clock">09:41</span>
+        <div class="status-icons">
+          <!-- Signal Icon -->
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+            <rect x="0" y="8" width="3" height="3" rx="0.5" />
+            <rect x="4" y="6" width="3" height="5" rx="0.5" />
+            <rect x="8" y="4" width="3" height="7" rx="0.5" />
+            <rect x="12" y="1" width="3" height="10" rx="0.5" />
+          </svg>
+          <!-- Wifi Icon -->
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+            <path d="M8.5 12C9.05228 12 9.5 11.5523 9.5 11C9.5 10.4477 9.05228 10 8.5 10C7.94772 10 7.5 10.4477 7.5 11C7.5 11.5523 7.94772 12 8.5 12Z" />
+            <path d="M4.68 7.18005C6.79 5.07005 10.21 5.07005 12.32 7.18005C12.71 7.57005 13.34 7.57005 13.73 7.18005C14.12 6.79005 14.12 6.16005 13.73 5.77005C10.84 2.88005 6.16 2.88005 3.27 5.77005C2.88 6.16005 2.88 6.79005 3.27 7.18005C3.66 7.57005 4.29 7.57005 4.68 7.18005Z" />
+            <path d="M1.85 4.35C5.52 0.680004 11.48 0.680004 15.15 4.35C15.54 4.74 16.17 4.74 16.56 4.35C16.95 3.96 16.95 3.33 16.56 2.94C12.11 -1.51 4.89 -1.51 0.44 2.94C0.05 3.33 0.05 3.96 0.44 4.35C0.83 4.74 1.46 4.74 1.85 4.35Z" />
+          </svg>
+          <!-- Battery Icon -->
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor">
+            <rect x="1" y="1" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <rect x="3" y="3" width="13" height="6" rx="1" id="battery-level" />
+            <path d="M22 4C22.5523 4 23 4.44772 23 5V7C23 7.55228 22.5523 8 22 8V4Z" />
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Main Application Container -->
+      <div class="phone-screen">
+        
+        <!-- Offline Warning Bar -->
+        <div class="api-offline-banner" id="api-offline-indicator" style="display: none;" aria-live="polite">
+          <span class="pulse-dot-red"></span> Offline. Switched to local fallback mode.
+        </div>
+
+        <!-- ================= LOGIN VIEW ================= -->
+        <section id="view-login" class="app-view active">
+          <!-- Background visual glow spheres -->
+          <div class="login-glow-blob-1" aria-hidden="true"></div>
+          <div class="login-glow-blob-2" aria-hidden="true"></div>
+          
+          <main class="scroll-content login-screen-content" style="position: relative; z-index: 2;">
+            <div class="login-logo-container">
+              <!-- Premium computer-vision neural eye brand symbol -->
+              <div class="premium-logo-eye" aria-hidden="true">
+                <div class="premium-logo-ring-outer"></div>
+                <div class="premium-logo-ring-inner"></div>
+                <div class="premium-logo-core"></div>
+              </div>
+              <h2 class="login-app-name">EduVision AI</h2>
+              <p class="login-app-tagline">Classroom Companion</p>
+            </div>
+            
+            <form class="login-form-card" id="login-form" onsubmit="return false;">
+              <h3 class="login-form-title">Student Sign In</h3>
+              
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" value="alex@eduvision.org" required placeholder="name@school.org">
+              </div>
+              
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" value="password123" required placeholder="Enter password">
+              </div>
+              
+              <button type="submit" class="btn btn-primary login-submit-btn" id="btn-login-submit">
+                Sign In
+              </button>
+              
+              <button type="button" class="login-demo-btn" id="btn-demo-register">
+                Register Demo Student
+              </button>
+              <button type="button" class="login-demo-btn" id="btn-forgot-password-link" style="text-decoration: none; font-size: 11px; margin-top: -4px;">
+                Forgot Password?
+              </button>
+            </form>
+            
+            <div class="login-footer-info">
+              Accessible design for physical assistive technologies.
+            </div>
+          </main>
+        </section>
+
+        <!-- ================= FORGOT PASSWORD VIEW ================= -->
+        <section id="view-forgot-password" class="app-view">
+          <div class="login-glow-blob-1" aria-hidden="true"></div>
+          <div class="login-glow-blob-2" aria-hidden="true"></div>
+          
+          <main class="scroll-content login-screen-content" style="position: relative; z-index: 2;">
+            <div class="login-logo-container">
+              <div class="premium-logo-eye" aria-hidden="true">
+                <div class="premium-logo-ring-outer"></div>
+                <div class="premium-logo-ring-inner"></div>
+                <div class="premium-logo-core" style="background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%); box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);"></div>
+              </div>
+              <h2 class="login-app-name" style="background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Reset Password</h2>
+              <p class="login-app-tagline">Access Recovery</p>
+            </div>
+            
+            <form class="login-form-card" id="forgot-password-form" onsubmit="return false;">
+              <h3 class="login-form-title">Request Password Reset</h3>
+              
+              <div class="form-group">
+                <label for="forgot-email">Registered Email</label>
+                <input type="email" id="forgot-email" required placeholder="alex@eduvision.org">
+              </div>
+              
+              <button type="submit" class="btn btn-primary login-submit-btn" id="btn-forgot-submit" style="background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);">
+                Request Reset Token
+              </button>
+              
+              <div id="reset-token-display-box" style="display: none; border: 1px dashed #F59E0B; padding: 12px; border-radius: var(--radius-md); background: rgba(245, 158, 11, 0.05); margin-top: 10px; font-size: 11px; text-align: left; word-break: break-all; color: var(--color-text-main);">
+                <strong>Generated Token:</strong> <span id="recovery-token-value"></span>
+              </div>
+
+              <!-- Reset Password Input Form (Shows only after token is generated) -->
+              <div id="reset-password-section" style="display: none; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 12px;">
+                <div class="form-group">
+                  <label for="recovery-new-password">New Password</label>
+                  <input type="password" id="recovery-new-password" placeholder="Enter new password">
+                </div>
+                <button type="button" class="btn btn-secondary login-submit-btn" id="btn-recovery-confirm" style="margin-top: 8px;">
+                  Confirm Reset Password
+                </button>
+              </div>
+
+              <button type="button" class="login-demo-btn" id="btn-forgot-back">
+                Back to Sign In
+              </button>
+            </form>
+          </main>
+        </section>
+
+        <!-- ================= REGISTER VIEW ================= -->
+        <section id="view-register" class="app-view">
+          <div class="login-glow-blob-1" aria-hidden="true"></div>
+          <div class="login-glow-blob-2" aria-hidden="true"></div>
+          
+          <main class="scroll-content login-screen-content" style="position: relative; z-index: 2;">
+            <div class="login-logo-container">
+              <div class="premium-logo-eye" aria-hidden="true">
+                <div class="premium-logo-ring-outer"></div>
+                <div class="premium-logo-ring-inner"></div>
+                <div class="premium-logo-core" style="background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%); box-shadow: 0 0 20px rgba(16, 185, 129, 0.65);"></div>
+              </div>
+              <h2 class="login-app-name" style="background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Register Student</h2>
+              <p class="login-app-tagline">Create Account</p>
+            </div>
+            
+            <form class="login-form-card" id="register-form" onsubmit="return false;">
+              <h3 class="login-form-title">Student Registration</h3>
+              
+              <div class="form-group">
+                <label for="register-name">Full Name</label>
+                <input type="text" id="register-name" required placeholder="Alex Johnson">
+              </div>
+              
+              <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <input type="email" id="register-email" required placeholder="alex@eduvision.org">
+              </div>
+              
+              <div class="form-group">
+                <label for="register-password">Password</label>
+                <input type="password" id="register-password" required placeholder="Enter password (min 6 chars)">
+              </div>
+              
+              <button type="submit" class="btn btn-primary login-submit-btn" id="btn-register-submit" style="background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">
+                Create Account
+              </button>
+              
+              <button type="button" class="login-demo-btn" id="btn-register-back">
+                Back to Sign In
+              </button>
+            </form>
+          </main>
+        </section>
+
+        <!-- ================= HOME VIEW ================= -->
+        <section id="view-home" class="app-view">
+          
+          <!-- Header -->
+          <header class="app-header">
+            <div class="header-left">
+              <span class="greeting-time" id="greeting-txt">Good Evening 👋</span>
+              <h1 class="header-title">What would you like to learn today?</h1>
+            </div>
+            <div class="header-right">
+              <button class="icon-btn" aria-label="Notifications" id="btn-notifications">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-badge"></span>
+              </button>
+              <button class="profile-avatar" aria-label="User Profile" id="btn-profile-avatar">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Student Profile Picture">
+              </button>
+            </div>
+          </header>
+          
+          <!-- Scrollable Main Content -->
+          <main class="scroll-content">
+            
+            <!-- Hero Card -->
+            <section class="hero-card" id="main-hero">
+              <div class="hero-text">
+                <h2>Your AI Classroom Companion</h2>
+                <p>Scan notes, understand diagrams, listen to lessons, and ask questions—all in one place.</p>
+                <button class="btn btn-primary" id="hero-cta" aria-label="Scan Notes Now">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  Scan Notes
+                </button>
+              </div>
+              <div class="hero-image-wrapper">
+                <img src="assets/ai_companion.jpg" alt="EduVision Friendly AI Companion" class="hero-mascot">
+              </div>
+            </section>
+            
+            <!-- Quick Actions Grid (2x2) -->
+            <section class="section-container">
+              <h3 class="section-title">Quick Actions</h3>
+              <div class="quick-actions-grid">
+                
+                <button class="action-card" id="action-scan" aria-label="Scan Notes. Use computer vision to capture and digitize textbooks or handwritten study notes.">
+                  <div class="action-icon action-blue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="action-text">
+                    <span class="action-title">Scan Notes</span>
+                    <span class="action-desc">Digitize textbooks with OCR</span>
+                  </div>
+                </button>
+                
+                <button class="action-card" id="action-read" aria-label="Read Notes. Read notes out loud using automated text-to-speech audio reader.">
+                  <div class="action-icon action-indigo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                  </div>
+                  <div class="action-text">
+                    <span class="action-title">Read Notes</span>
+                    <span class="action-desc">Listen to your notes aloud</span>
+                  </div>
+                </button>
+                
+                <button class="action-card" id="action-diagram" aria-label="Explain Diagram. Point camera at diagrams or structures for instant descriptions and visual hot-spots.">
+                  <div class="action-icon action-accent">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                  </div>
+                  <div class="action-text">
+                    <span class="action-title">Explain Diagram</span>
+                    <span class="action-desc">AI analysis of structures</span>
+                  </div>
+                </button>
+                
+                <button class="action-card" id="action-tutor" aria-label="Ask AI Tutor. Chat with a friendly interactive AI companion to answer homework questions.">
+                  <div class="action-icon action-success">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <div class="action-text">
+                    <span class="action-title">Ask AI</span>
+                    <span class="action-desc">Get answers instantly</span>
+                  </div>
+                </button>
+                
+              </div>
+            </section>
+            
+            <!-- Recent Notes List -->
+            <section class="section-container">
+              <div class="section-header-flex">
+                <h3 class="section-title">Recent Notes</h3>
+                <button class="txt-btn" id="btn-see-all-library">See All</button>
+              </div>
+              
+              <div class="notes-list" id="recent-notes-container">
+                <!-- Physics Note -->
+                <div class="note-card" data-note-id="phys-c3">
+                  <div class="note-info">
+                    <span class="note-subject">Physics</span>
+                    <h4 class="note-title">Chapter 3 – Electromagnetism</h4>
+                    <div class="note-meta">
+                      <span class="note-date">Uploaded Today</span>
+                      <span class="badge badge-success">Completed</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" aria-label="Open Physics Chapter 3 Electromagnetism notes">Open</button>
+                </div>
+                
+                <!-- Biology Note -->
+                <div class="note-card" data-note-id="bio-cell">
+                  <div class="note-info">
+                    <span class="note-subject">Biology</span>
+                    <h4 class="note-title">Cell Structure & Functions</h4>
+                    <div class="note-meta">
+                      <span class="note-date">Uploaded Yesterday</span>
+                      <span class="badge badge-success">Completed</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" aria-label="Open Biology Cell Structure notes">Open</button>
+                </div>
+                
+                <!-- Digital Electronics Note -->
+                <div class="note-card" data-note-id="elec-gates">
+                  <div class="note-info">
+                    <span class="note-subject">Digital Electronics</span>
+                    <h4 class="note-title">Logic Gates & Boolean Algebra</h4>
+                    <div class="note-meta">
+                      <span class="note-date">Uploaded 2 days ago</span>
+                      <span class="badge badge-success">Completed</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" aria-label="Open Digital Electronics Logic Gates notes">Open</button>
+                </div>
+              </div>
+            </section>
+            
+            <!-- Accessibility Panel Card -->
+            <section class="section-container" style="margin-bottom: 24px;">
+              <div class="accessibility-panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="indigo-color">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path>
+                      <path d="M12 10v7"></path>
+                      <path d="M9 13h6"></path>
+                    </svg>
+                    <h4>Accessibility Panel</h4>
+                  </div>
+                  <span class="panel-status">Quick Controls</span>
+                </div>
+                
+                <div class="accessibility-controls">
+                  <!-- Voice Mode -->
+                  <button class="access-btn" id="toggle-voice" aria-pressed="false" aria-label="Voice Mode, reads card labels out loud when selected">
+                    <div class="access-icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                      </svg>
+                    </div>
+                    <span>Voice Mode</span>
+                  </button>
+                  
+                  <!-- Large Text -->
+                  <button class="access-btn" id="toggle-text" aria-pressed="false" aria-label="Large Text Mode, enlarges display fonts for easier reading">
+                    <div class="access-icon text-scale-icon">
+                      <span class="a-small">A</span>
+                      <span class="a-large">A</span>
+                    </div>
+                    <span>Large Text</span>
+                  </button>
+                  
+                  <!-- High Contrast -->
+                  <button class="access-btn" id="toggle-contrast" aria-pressed="false" aria-label="High Contrast Mode, enhances visual readability and colors">
+                    <div class="access-icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2v20a10 10 0 0 0 0-20z"></path>
+                      </svg>
+                    </div>
+                    <span>High Contrast</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+            
+          </main>
+        </section>
+        
+        
+        <!-- ================= SCAN VIEW ================= -->
+        <section id="view-scan" class="app-view">
+          <header class="app-header header-minimal">
+            <button class="icon-btn-back" aria-label="Go Back to Home" id="btn-scan-back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <h2 class="view-title">AI Camera Scanner</h2>
+            <div style="width: 40px;"></div> <!-- Spacer -->
+          </header>
+          
+          <main class="camera-container">
+            <!-- Simulated Viewfinder -->
+            <div class="camera-viewfinder" id="viewfinder">
+              <!-- Live Video Stream -->
+              <video id="webcam-stream" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover; display: none; border-radius: var(--radius-md);"></video>
+              
+              <!-- Live Video Mock / Green Laser Scanner -->
+              <div class="camera-mock-image" id="scanner-bg">
+                <div class="laser-scanner"></div>
+                <div class="target-corners">
+                  <div class="corner tl"></div>
+                  <div class="corner tr"></div>
+                  <div class="corner bl"></div>
+                  <div class="corner br"></div>
+                </div>
+                <!-- Text Detection boxes overlay -->
+                <div class="ocr-box ocr-1">Electromagnetism</div>
+                <div class="ocr-box ocr-2">F = q(E + v x B)</div>
+                <div class="ocr-box ocr-3">Lorentz Force Law</div>
+              </div>
+              
+              <!-- Scan Success overlay -->
+              <div class="scan-overlay-success" id="scan-success-msg">
+                <div class="success-icon-wrap">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <h4>Scan Completed Successfully!</h4>
+                <p>AI has digitized the document & generated audio notes.</p>
+              </div>
+            </div>
+            
+            <!-- Capture Controls -->
+            <div class="camera-controls">
+              <!-- Assistive Text Commands -->
+              <div class="accessibility-tip-bar" aria-live="polite" id="scan-instruction">
+                🎤 Voice Command: Say <strong>"Scan"</strong> or <strong>"Capture"</strong> to take a photo.
+              </div>
+              
+              <div class="camera-btn-group">
+                <!-- Gallery Selection -->
+                <button class="control-circle-btn" id="btn-gallery" aria-label="Upload document image from gallery">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </button>
+                
+                <!-- Main Shutter Button -->
+                <button class="shutter-btn" id="btn-shutter" aria-label="Shutter Button. Take picture of textbook page">
+                  <span class="shutter-inner"></span>
+                </button>
+                
+                <!-- Flash Toggle -->
+                <button class="control-circle-btn" id="btn-flash" aria-label="Toggle Camera Flash">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+              
+              <!-- Hidden File and Camera Inputs -->
+              <input type="file" id="scanner-file-input" accept="image/*,application/pdf" style="opacity: 0; position: absolute; width: 0; height: 0; z-index: -1;">
+              <input type="file" id="camera-file-input" accept="image/*" capture="environment" style="opacity: 0; position: absolute; width: 0; height: 0; z-index: -1;">
+              
+            </div>
+          </main>
+        </section>
+        
+        
+        <!-- ================= LIBRARY VIEW ================= -->
+        <section id="view-library" class="app-view">
+          <header class="app-header">
+            <div class="header-left">
+              <h2 class="view-title">Study Library</h2>
+              <p class="view-subtitle" id="lib-count">3 scanned documents digitized</p>
+            </div>
+          </header>
+          
+          <main class="scroll-content">
+            <!-- Search and Filter Bar -->
+            <div class="search-filter-container">
+              <div class="search-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="library-search" placeholder="Search subject, topics, notes..." aria-label="Search study library">
+              </div>
+            </div>
+            
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+              <button class="cat-tab active" data-cat="all">All</button>
+              <button class="cat-tab" data-cat="physics">Physics</button>
+              <button class="cat-tab" data-cat="biology">Biology</button>
+              <button class="cat-tab" data-cat="electronics">Electronics</button>
+            </div>
+            
+            <!-- Document List -->
+            <div class="library-list" id="library-notes-container">
+              <!-- Note items will be synced from State -->
+            </div>
+          </main>
+        </section>
+        
+        
+        <!-- ================= AI TUTOR VIEW ================= -->
+        <section id="view-tutor" class="app-view">
+          <header class="app-header header-chat">
+            <button class="profile-avatar profile-avatar-sm" aria-hidden="true">
+              <img src="assets/ai_companion.jpg" alt="AI Companion Avatar">
+            </button>
+            <div class="chat-header-info">
+              <h2 class="chat-tutor-name">EduVision Companion</h2>
+              <span class="chat-tutor-status"><span class="pulse-dot"></span>Online Study Partner</span>
+            </div>
+            <button class="icon-btn-text" id="btn-clear-chat" aria-label="Clear Chat Conversation">
+              Clear
+            </button>
+          </header>
+          
+          <main class="chat-view">
+            <!-- Chat Conversation -->
+            <div class="chat-messages-area" id="chat-messages" role="log" aria-live="polite">
+              <!-- Initial Welcome Message -->
+              <div class="message tutor-msg">
+                <div class="msg-avatar">🤖</div>
+                <div class="msg-bubble">
+                  <p>Hello Alex! I am your AI Companion. 📚</p>
+                  <p>I can explain difficult concepts, summarize scanned notes, or answer homework questions. What topic should we study?</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Assistive Suggestions Slider -->
+            <div class="chat-suggestions" id="chat-quick-suggestions">
+              <button class="suggestion-chip">Explain Lorentz Force</button>
+              <button class="suggestion-chip">Explain Logic Gates</button>
+              <button class="suggestion-chip">Summarize Cell Structure</button>
+            </div>
+            
+            <!-- Chat Input Controls -->
+            <div class="chat-input-bar">
+              <button class="chat-circle-btn" id="chat-btn-voice-input" aria-label="Voice Input Speech-to-text">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                </svg>
+              </button>
+              
+              <!-- Paperclip Attachment Button -->
+              <button class="chat-circle-btn" id="chat-btn-attachment" aria-label="Attach notes image or PDF document" style="transition: all 0.2s ease;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                </svg>
+              </button>
+              <input type="file" id="chat-file-input" accept="image/*,application/pdf" style="opacity: 0; position: absolute; width: 0; height: 0; z-index: -1;">
+              
+              <input type="text" id="chat-input" placeholder="Ask a study question..." aria-label="Write a question to the AI Tutor">
+              
+              <button class="chat-send-btn" id="chat-btn-send" aria-label="Send message">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </main>
+        </section>
+        
+        
+        <!-- ================= PROFILE VIEW ================= -->
+        <section id="view-profile" class="app-view">
+          <header class="app-header">
+            <h2 class="view-title">Student Profile</h2>
+          </header>
+          
+          <main class="scroll-content">
+            <!-- Profile Details Card -->
+            <div class="profile-hero-card">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Student photo" class="profile-large-avatar">
+              <h3>Alex Johnson</h3>
+              <p class="student-level">Grade 11 Student • Accessibility Member</p>
+              
+              <div class="achievement-row">
+                <div class="achieve-item">
+                  <span class="achieve-num">12</span>
+                  <span class="achieve-label">Notes Scanned</span>
+                </div>
+                <div class="achieve-divider"></div>
+                <div class="achieve-item">
+                  <span class="achieve-num">4.8 hrs</span>
+                  <span class="achieve-label">Audio Study Time</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Quick Settings -->
+            <div class="section-container">
+              <h3 class="section-title">App Settings</h3>
+              <div class="settings-list">
+                
+                <div class="settings-item">
+                  <div class="settings-label">
+                    <span class="settings-title">Text-to-Speech Speed</span>
+                    <span class="settings-desc">Adjust note reading speed</span>
+                  </div>
+                  <div class="settings-control">
+                    <select id="tts-speed-select" aria-label="Text to speech reading speed option">
+                      <option value="0.75">Slow (0.75x)</option>
+                      <option value="1" selected>Normal (1.0x)</option>
+                      <option value="1.25">Medium (1.25x)</option>
+                      <option value="1.5">Fast (1.5x)</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="settings-item">
+                  <div class="settings-label">
+                    <span class="settings-title">Hands-free Scan Commands</span>
+                    <span class="settings-desc">Enable camera voice shutter</span>
+                  </div>
+                  <div class="settings-control">
+                    <label class="switch-toggle">
+                      <input type="checkbox" id="voice-shutter-toggle" checked aria-label="Toggle camera voice commands">
+                      <span class="slider-round"></span>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="settings-item">
+                  <div class="settings-label">
+                    <span class="settings-title">System Theme</span>
+                    <span class="settings-desc">Match device styling preference</span>
+                  </div>
+                  <div class="settings-control">
+                    <select id="theme-select" aria-label="Select app color theme preference">
+                      <option value="light">Light Theme</option>
+                      <option value="dark">Dark Theme</option>
+                      <option value="glass" selected>Glassmorphism Palette</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="settings-item">
+                  <div class="settings-label">
+                    <span class="settings-title">Account Session</span>
+                    <span class="settings-desc">Sign out of this student profile</span>
+                  </div>
+                  <div class="settings-control">
+                    <button class="btn btn-secondary btn-sm" id="btn-logout" aria-label="Sign out of student account">Sign Out</button>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+
+            <!-- Edit Student Profile Form -->
+            <div class="section-container" style="margin-top: 20px;">
+              <h3 class="section-title">Edit Profile Details</h3>
+              <form class="login-form-card" id="profile-edit-form" onsubmit="return false;" style="box-shadow: none; padding: 16px; border-radius: var(--radius-md); gap: 12px;">
+                <div class="form-group">
+                  <label for="profile-name">Full Name</label>
+                  <input type="text" id="profile-name" value="Alex Johnson" required style="height: 40px; font-size: 13px;">
+                </div>
+                <div class="form-group">
+                  <label for="profile-email">Email Address</label>
+                  <input type="email" id="profile-email" value="alex@eduvision.org" required style="height: 40px; font-size: 13px;">
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-profile-save" style="margin-top: 4px; width: 100%; height: 40px;">
+                  Save Profile Details
+                </button>
+              </form>
+            </div>
+
+            <!-- Security & Password Form -->
+            <div class="section-container" style="margin-top: 20px;">
+              <h3 class="section-title">Change Password</h3>
+              <form class="login-form-card" id="profile-password-form" onsubmit="return false;" style="box-shadow: none; padding: 16px; border-radius: var(--radius-md); gap: 12px;">
+                <div class="form-group">
+                  <label for="profile-current-pass">Current Password</label>
+                  <input type="password" id="profile-current-pass" placeholder="Verify current password" required style="height: 40px; font-size: 13px;">
+                </div>
+                <div class="form-group">
+                  <label for="profile-new-pass">New Password</label>
+                  <input type="password" id="profile-new-pass" placeholder="Enter new password" required style="height: 40px; font-size: 13px;">
+                </div>
+                <button type="submit" class="btn btn-secondary btn-sm" id="btn-password-save" style="margin-top: 4px; width: 100%; height: 40px;">
+                  Update Password
+                </button>
+              </form>
+            </div>
+            
+            <!-- Developer/Info Credits -->
+            <div class="info-footer">
+              <p>EduVision AI – Version 2.0.4</p>
+              <p>Designed for Accessibility & Self-Study</p>
+            </div>
+          </main>
+        </section>
+        
+        
+        <!-- ================= FLOATING NOTE READER MODAL ================= -->
+        <div class="modal-overlay" id="note-reader-modal" aria-hidden="true" role="dialog" aria-labelledby="reader-note-title">
+          <div class="bottom-sheet-modal">
+            
+            <div class="sheet-drag-handle"></div>
+            
+            <!-- Modal Header -->
+            <div class="sheet-header">
+              <div>
+                <span class="note-subject" id="reader-note-subject">Physics</span>
+                <h3 class="sheet-title" id="reader-note-title">Chapter 3 – Electromagnetism</h3>
+              </div>
+              <button class="close-sheet-btn" id="btn-close-reader" aria-label="Close Note Reader">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            
+            <!-- Scrollable Reader Panel -->
+            <div class="sheet-content">
+              <!-- Audio Player Toolbar -->
+              <div class="audio-player-toolbar">
+                <!-- Playback progress bar -->
+                <div class="audio-progress-bar" id="reader-audio-progress-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="audio-progress-fill" id="reader-audio-progress-fill"></div>
+                </div>
+                
+                <div class="audio-controls">
+                  <!-- Backward Button -->
+                  <button class="audio-icon-btn" id="btn-audio-back" aria-label="Rewind five seconds">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 19 2 12 11 5 11 19"></polygon>
+                      <polygon points="22 19 13 12 22 5 22 19"></polygon>
+                    </svg>
+                  </button>
+                  
+                  <!-- Main Play/Pause Circle -->
+                  <button class="audio-play-circle" id="btn-audio-play" aria-label="Play Note Audio Text to Speech">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="play-pause-icon">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </button>
+                  
+                  <!-- Forward Button -->
+                  <button class="audio-icon-btn" id="btn-audio-forward" aria-label="Forward five seconds">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 19 22 12 13 5 13 19"></polygon>
+                      <polygon points="2 19 11 12 2 5 2 19"></polygon>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              
+              <!-- Text Display Area (Highlight words as read) -->
+              <div class="reader-text-area" id="reader-text-container" tabindex="0">
+                <!-- Text with dynamic highlighting inserted here by app.js -->
+              </div>
+              
+              <!-- AI Helper Toolbar -->
+              <div class="reader-helper-toolbar">
+                <button class="btn btn-secondary btn-sm" id="btn-summarize-note">
+                  ✨ Summarize Note
+                </button>
+                <button class="btn btn-secondary btn-sm" id="btn-explain-concept">
+                  🎓 Ask AI for Help
+                </button>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+        
+        <!-- ================= DIAGRAM EXPLAINER MODAL ================= -->
+        <div class="modal-overlay" id="diagram-modal" aria-hidden="true" role="dialog" aria-labelledby="diag-modal-title">
+          <div class="full-screen-modal">
+            
+            <!-- Modal Header -->
+            <header class="app-header header-minimal">
+              <button class="icon-btn-back" aria-label="Close Diagram Explainer" id="btn-close-diagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <h2 class="view-title" id="diag-modal-title">Explain Diagram</h2>
+              <div style="width: 40px;"></div>
+            </header>
+            
+            <main class="scroll-content diagram-content-panel">
+              <!-- Dropdown to select mock diagram -->
+              <!-- Dropdown to select mock diagram -->
+              <div class="diagram-selector-bar" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; width: 100%;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <label for="diagram-sample-select">Choose Diagram:</label>
+                  <select id="diagram-sample-select" aria-label="Select a diagram to study">
+                    <option value="biology">Cell Structure (Biology)</option>
+                    <option value="electronics">AND Gate Logic (Electronics)</option>
+                    <option value="custom" id="opt-custom-diagram" style="display: none;">Custom Scanned Diagram</option>
+                  </select>
+                </div>
+                
+                <button class="btn btn-secondary btn-sm" id="btn-upload-custom-diagram" style="display: flex; align-items: center; gap: 6px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  Scan/Upload Diagram
+                </button>
+                
+                <input type="file" id="diagram-file-input" accept="image/*" style="opacity: 0; position: absolute; width: 0; height: 0; z-index: -1;">
+              </div>
+              
+              <!-- Diagram Interactive Canvas -->
+              <div class="interactive-diagram-card">
+                <div class="diagram-canvas-container">
+                  <!-- Biology (Cell) Diagram Mockup using inline SVG -->
+                  <div class="diagram-render" id="diag-render-biology">
+                    <svg viewBox="0 0 400 300" width="100%" height="100%">
+                      <!-- Background Cell shape -->
+                      <ellipse cx="200" cy="150" rx="160" ry="120" fill="rgba(99, 102, 241, 0.1)" stroke="#6366F1" stroke-width="4" stroke-dasharray="8 4" />
+                      <!-- Cytoplasm -->
+                      <ellipse cx="200" cy="150" rx="140" ry="105" fill="rgba(14, 165, 233, 0.05)" />
+                      <!-- Nucleus -->
+                      <circle cx="160" cy="140" r="45" fill="rgba(244, 63, 94, 0.2)" stroke="#F43F5E" stroke-width="3" />
+                      <!-- Nucleolus -->
+                      <circle cx="150" cy="130" r="18" fill="#F43F5E" />
+                      <!-- Mitochondria -->
+                      <ellipse cx="260" cy="110" rx="20" ry="10" fill="rgba(245, 158, 11, 0.3)" stroke="#F59E0B" stroke-width="2" />
+                      <!-- Ribosome dots -->
+                      <circle cx="280" cy="170" r="3" fill="#4F46E5" />
+                      <circle cx="290" cy="180" r="3" fill="#4F46E5" />
+                      <circle cx="270" cy="190" r="3" fill="#4F46E5" />
+                      <circle cx="240" cy="200" r="3" fill="#4F46E5" />
+                    </svg>
+                    
+                    <!-- Interactive hotspots overlay -->
+                    <button class="hotspot" style="top: 40%; left: 32%;" data-spot="nucleus" aria-label="Nucleus Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>1
+                    </button>
+                    <button class="hotspot" style="top: 32%; left: 63%;" data-spot="mitochondria" aria-label="Mitochondria Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>2
+                    </button>
+                    <button class="hotspot" style="top: 55%; left: 68%;" data-spot="ribosomes" aria-label="Ribosomes Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>3
+                    </button>
+                    <button class="hotspot" style="top: 15%; left: 45%;" data-spot="membrane" aria-label="Cell Membrane Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>4
+                    </button>
+                  </div>
+                  
+                  <!-- Electronics (AND Gate) Diagram Mockup using inline SVG -->
+                  <div class="diagram-render" id="diag-render-electronics" style="display:none;">
+                    <svg viewBox="0 0 400 300" width="100%" height="100%">
+                      <!-- Grid lines -->
+                      <line x1="50" y1="100" x2="160" y2="100" stroke="#94A3B8" stroke-width="3" />
+                      <line x1="50" y1="180" x2="160" y2="180" stroke="#94A3B8" stroke-width="3" />
+                      <!-- AND Gate shape -->
+                      <path d="M160 80 H210 C250 80, 270 110, 270 140 C270 170, 250 200, 210 200 H160 Z" fill="rgba(14, 165, 233, 0.15)" stroke="#0EA5E9" stroke-width="4" />
+                      <!-- Output line -->
+                      <line x1="270" y1="140" x2="350" y2="140" stroke="#94A3B8" stroke-width="3" />
+                      <!-- Inputs and output labels -->
+                      <text x="35" y="105" font-family="'Outfit', sans-serif" font-size="20" fill="currentColor" font-weight="bold">A</text>
+                      <text x="35" y="185" font-family="'Outfit', sans-serif" font-size="20" fill="currentColor" font-weight="bold">B</text>
+                      <text x="360" y="145" font-family="'Outfit', sans-serif" font-size="20" fill="currentColor" font-weight="bold">Y</text>
+                      <!-- Gate text -->
+                      <text x="180" y="148" font-family="'Outfit', sans-serif" font-size="18" fill="#0EA5E9" font-weight="bold">AND</text>
+                    </svg>
+                    
+                    <!-- Interactive hotspots overlay -->
+                    <button class="hotspot" style="top: 30%; left: 22%;" data-spot="input-a" aria-label="Input A Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>A
+                    </button>
+                    <button class="hotspot" style="top: 55%; left: 22%;" data-spot="input-b" aria-label="Input B Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>B
+                    </button>
+                    <button class="hotspot" style="top: 42%; left: 52%;" data-spot="gate-body" aria-label="AND Logic Gate body Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>G
+                    </button>
+                    <button class="hotspot" style="top: 42%; left: 82%;" data-spot="output" aria-label="Output Y Hotspot. Click for information.">
+                      <span class="pulse-ring"></span>Y
+                    </button>
+                  </div>
+                  
+                  <!-- Custom Uploaded Diagram Render Canvas -->
+                  <div class="diagram-render" id="diag-render-custom" style="display:none; position: relative;">
+                    <img id="custom-diagram-image" src="" alt="Custom uploaded diagram" style="width: 100%; height: 100%; object-fit: contain; border-radius: var(--radius-md);">
+                    <div id="custom-hotspots-container"></div>
+                  </div>
+                  
+                </div>
+              </div>
+              
+              <!-- Hotspot Explanation Card -->
+              <div class="explanation-display-card">
+                <div class="spot-title-row">
+                  <div class="spot-indicator" id="diag-spot-indicator">1</div>
+                  <h4 id="diag-spot-title">Select a hotspot to analyze</h4>
+                </div>
+                <p id="diag-spot-description" class="spot-description-txt">Click any of the highlighted numbered target points on the diagram above. The AI will explain the component functions, structural relations, or mathematical formulations.</p>
+                
+                <button class="btn btn-primary btn-sm btn-tts-icon-group" id="btn-read-diagram-explanation" aria-label="Listen to explanation aloud">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  Listen Explanation
+                </button>
+              </div>
+            </main>
+          </div>
+        </div>
+        
+        
+        <!-- Bottom Tab Navigation Bar -->
+        <nav class="bottom-nav" role="navigation" aria-label="Primary Mobile Navigation" style="display: none;">
+          <button class="nav-item active" data-target="view-home" aria-label="Home Screen Tab" aria-current="page">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Home</span>
+          </button>
+          
+          <button class="nav-item" data-target="view-scan" aria-label="Camera Scan Screen Tab">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>Scan</span>
+          </button>
+          
+          <button class="nav-item" data-target="view-library" aria-label="Library Screen Tab">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>Library</span>
+          </button>
+          
+          <button class="nav-item" data-target="view-tutor" aria-label="AI Tutor Chat Screen Tab">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>AI Tutor</span>
+          </button>
+          
+          <button class="nav-item" data-target="view-profile" aria-label="Student Profile Screen Tab">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+        
+      </div> <!-- /phone-screen -->
+    </div> <!-- /phone-mockup -->
+    
+  </div> <!-- /desktop-container -->
+
+  <!-- Accessible Screen-reader Announcements Area -->
+  <div id="sr-announcement" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Audio elements or assets can go here -->
+  <script src="app.js"></script>
+</body>
+</html>
